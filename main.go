@@ -74,9 +74,7 @@ func main() {
 
 		cmd := exec.Command("gcc", args...)
 
-		cmd.Stdin = os.Stdin
-		cmd.Stdout = os.Stdout
-		cmd.Stderr = os.Stderr
+		cmd.Stdin, cmd.Stdout, cmd.Stderr = os.Stdin, os.Stdout, os.Stderr
 
 		err := cmd.Run()
 		if err != nil {
@@ -85,9 +83,7 @@ func main() {
 
 		cmd = exec.Command(path.Join(wd, out))
 
-		cmd.Stdin = os.Stdin
-		cmd.Stdout = os.Stdout
-		cmd.Stderr = os.Stderr
+		cmd.Stdin, cmd.Stdout, cmd.Stderr = os.Stdin, os.Stdout, os.Stderr
 
 		err = cmd.Run()
 		if err != nil {
