@@ -128,6 +128,7 @@ func runCmd(cmd *exec.Cmd) int {
 	return 0
 }
 
+// main execution
 func main() {
 	args := os.Args
 
